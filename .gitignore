@@ -1,0 +1,39 @@
+# =====================================================================
+#  Publish ONLY the Electron app (cfb-rtg-editor/) + CI config.
+#  Everything else at the project root — private game saves, IDA
+#  databases, reverse-engineering notes/scripts, the bundled
+#  third-party editor, and build artifacts — stays out of the repo.
+#  (Whitelist approach: ignore everything, then allow only what's needed.)
+# =====================================================================
+
+# 1) Ignore every top-level entry by default...
+/*
+
+# 2) ...then allow only the repo essentials:
+!/.gitignore
+!/.github/
+!/cfb-rtg-editor/
+!/README.md
+!/LICENSE
+
+# 3) Inside the app, drop dependencies, build output and local junk:
+cfb-rtg-editor/node_modules/
+cfb-rtg-editor/build/
+cfb-rtg-editor/dist/
+cfb-rtg-editor/out/
+cfb-rtg-editor/__pycache__/
+cfb-rtg-editor/package-lock.json
+
+# 4) Defense-in-depth — never commit private saves, IDA databases,
+#    or archives, even if the rules above are ever loosened:
+*.i64
+*.id0
+*.id1
+*.nam
+*.til
+RTG-*
+TEST_*
+*.zip
+*.log
+.DS_Store
+Thumbs.db

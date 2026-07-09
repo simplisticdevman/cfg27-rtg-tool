@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CFB 27 Road to Glory — Skill Points Editor</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --bg:#0e1116; --panel:#161b22; --panel2:#1b222c; --border:#2a3441; --text:#e6edf3; --muted:#8b98a5; --accent:#3fb950; --accent2:#388bfd; --danger:#f0a35e; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,sans-serif; font-size:14px; }
+  body { display:flex; flex-direction:column; }
+  header { padding:14px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:14px; background:var(--panel); }
+  header h1 { font-size:15px; margin:0; font-weight:600; }
+  header .sub { color:var(--muted); font-size:12px; margin-top:2px; }
+  .toolbar { margin-left:auto; display:flex; gap:8px; }
+  button { background:var(--panel2); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px 14px; cursor:pointer; font-size:13px; }
+  button:hover:not(:disabled) { border-color:var(--accent2); }
+  button.primary { background:var(--accent); color:#04240c; border-color:var(--accent); font-weight:700; }
+  button.primary:hover:not(:disabled) { filter:brightness(1.1); }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+
+  #drop { flex:1; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; margin:22px; border:2px dashed var(--border); border-radius:14px; color:var(--muted); text-align:center; padding:24px; }
+  #drop.hover { border-color:var(--accent); color:var(--text); background:rgba(63,185,80,.06); }
+  #drop .big { font-size:20px; color:var(--text); font-weight:600; }
+  #drop .tip { font-size:12px; max-width:460px; line-height:1.5; }
+
+  main { flex:1; overflow:auto; padding:20px 22px 24px; display:none; }
+  .id { display:flex; align-items:center; gap:14px; background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:14px 18px; }
+  .id .cap { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
+  .id .name { font-size:22px; font-weight:700; }
+  .id .psub { color:var(--muted); font-size:12px; margin-top:2px; }
+
+  .spbox { margin-top:18px; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px; }
+  .spbox label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+  .sprow { display:flex; align-items:center; gap:12px; margin-top:8px; flex-wrap:wrap; }
+  #sp { font-size:32px; font-weight:700; width:180px; background:var(--panel2); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:8px 12px; }
+  #sp:focus { outline:none; border-color:var(--accent); }
+  .chip { font-size:12px; padding:7px 12px; }
+  #spMax { color:var(--muted); font-size:12px; margin-top:8px; }
+
+  .note { margin-top:16px; font-size:12.5px; color:var(--muted); line-height:1.55; background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .note b { color:var(--text); }
+  .warn { color:var(--danger); }
+
+  footer { padding:8px 20px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; background:var(--panel); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>CFB 27 · Road to Glory — Skill Points Editor</h1>
+    <div class="sub">Auto-finds your player · edits Skill Points only · keeps your save valid</div>
+  </div>
+  <div class="toolbar">
+    <button id="openBtn">Open save…</button>
+    <button id="saveBtn" class="primary" disabled>Save as…</button>
+  </div>
+</header>
+
+<div id="drop">
+  <div class="big">Drag your Road to Glory save here</div>
+  <div>or click <b>Open save…</b> above</div>
+  <div class="tip">Your save file looks like <code>RTG-…-AUTOSAVE</code> and has <b>no file extension</b>.
+    <br><span class="warn">Always keep a backup of your original save before editing.</span></div>
+</div>
+
+<main id="main">
+  <div class="id">
+    <div>
+      <div class="cap">Now editing</div>
+      <div class="name" id="pname"></div>
+      <div class="psub" id="psub"></div>
+    </div>
+  </div>
+
+  <div class="spbox">
+    <label for="sp">Skill Points</label>
+    <div class="sprow">
+      <input id="sp" type="number" min="0" value="0">
+      <button class="chip" data-setsp="1000">1,000</button>
+      <button class="chip" data-setsp="5000">5,000</button>
+      <button class="chip" data-setsp="32767">Max</button>
+    </div>
+    <div id="spMax"></div>
+  </div>
+
+  <div class="note">
+    <b>Only Skill Points can be edited.</b> Ratings, attributes and Legacy Score are protected by the game
+    (stored in an encrypted section) — changing them makes the save unloadable, so this tool leaves them alone.
+    <br><span class="warn">Reminder: back up your original save. After saving, copy the new file back into your save folder.</span>
+  </div>
+</main>
+
+<footer id="status">No file loaded — drag a Road to Glory save in, or click "Open save…".</footer>
+
+<script>require('./renderer.js');</script>
+</body>
+</html>

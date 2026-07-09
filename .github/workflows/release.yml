@@ -1,0 +1,56 @@
+name: Build & Release
+
+# Build a fresh Windows release of the Skill Points editor on every push
+# to the main branch (and on-demand via the Actions tab).
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write        # needed to create the GitHub Release
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: cfb-rtg-editor
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Package Electron app (win x64)
+        run: npm run pack
+
+      - name: Bundle README with the build
+        run: Copy-Item README.txt "build/CFB27-RTG-SP-Editor-win32-x64/README.txt" -Force
+
+      - name: Create distributable zip
+        run: tar -a -cf "CFB27-RTG-SkillPoints-Editor-win-x64.zip" -C build "CFB27-RTG-SP-Editor-win32-x64"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Skill Points Editor v1.0.${{ github.run_number }}
+          body: |
+            Automated Windows build of the **CFB 27 · Road to Glory — Skill Points Editor**.
+
+            **How to use:** download `CFB27-RTG-SkillPoints-Editor-win-x64.zip` below → extract →
+            run `CFB27-RTG-SP-Editor.exe`. See `README.txt` inside for details.
+            Always back up your save first.
+
+            Built from commit ${{ github.sha }}.
+          files: cfb-rtg-editor/CFB27-RTG-SkillPoints-Editor-win-x64.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

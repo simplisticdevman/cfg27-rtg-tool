@@ -1,0 +1,16 @@
+{
+  "name": "cfb-rtg-sp-editor",
+  "version": "1.0.0",
+  "description": "CFB 27 Road to Glory — Skill Points editor. Auto-detects your player and safely edits Skill Points.",
+  "main": "main.js",
+  "author": "cfb_rtg",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-packager . \"CFB27-RTG-SP-Editor\" --platform=win32 --arch=x64 --out=build --overwrite --prune=true --asar=false"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.0.2",
+    "electron": "^31.7.7"
+  }
+}
